@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-person tracking, Reddyi Sai Tapasvy K S</title>
+<meta name="description" content="How I built a multi-person tracker, measured it on a real benchmark, and made it work with a live camera.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232c5e45'/><rect x='9' y='5' width='14' height='22' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="../index.html">Reddyi Sai Tapasvy K S</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About me</a>
+    <a href="../resume.pdf">Resume (PDF)</a>
+  </nav>
+  <div class="title">
+    <h1>Multi-person tracking in video</h1>
+    <p>A program that finds every person in a video, gives each one a number, and keeps that number while people cross, overlap and disappear behind things.</p>
+    <p class="facts">Independent project, July to December 2026</p>
+    <p class="links">
+      <a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking">Code on GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main class="page">
+<section>
+  <h2>See the difference</h2>
+  <p class="text">All three versions watched the same video. Switch between them and look for people who share one box, numbers that change, and people who are missed.</p>
+  <div class="compare" style="margin-top:1.5rem">
+    <canvas id="scene" role="img" aria-label="Boxes and paths of people, as found by the chosen tracker version"></canvas>
+    <fieldset class="choice">
+      <legend>Tracker</legend>
+      <label><input type="radio" name="version" value="mog2"> Background subtraction</label>
+      <label><input type="radio" name="version" value="first"> Supplied detections, first tracker</label>
+      <label><input type="radio" name="version" value="final" checked> Faster R-CNN, final tracker</label>
+    </fieldset>
+    <div class="player">
+      <button id="play" type="button">Play</button>
+      <input id="time" type="range" min="0" max="794" value="0" aria-label="Position in the video">
+      <output id="info" for="time"></output>
+    </div>
+  </div>
+  <p class="note" id="verdict" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p class="text" style="margin-bottom:1.5rem">These steps run for every image of the video.</p>
+  <ol class="steps">
+    <li><strong>Find people</strong><span>Faster R-CNN, pretrained on COCO, returns boxes with a score. Very unsure boxes and duplicates are removed.</span></li>
+    <li><strong>Predict</strong><span>A Kalman filter for each person estimates position, size and speed, and says where that person should be now.</span></li>
+    <li><strong>Match</strong><span>The Hungarian algorithm pairs predictions with new boxes. The cost is the distance in body heights plus the difference in clothing colours.</span></li>
+    <li><strong>Manage IDs</strong><span>A new person gets an ID after three images. Somebody who is hidden is predicted for up to 20 images before the ID is given up.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Results on a real benchmark</h2>
+  <p class="text" style="margin-bottom:1.5rem">I used PETS09-S2L1 from the MOTChallenge MOT15 benchmark: 795 images in which 19 people walk, stop and cross. All settings were chosen on other MOT15 videos, so this one stayed a fair test. The scores come from the official TrackEval tool.</p>
+  <div class="scroll"><table class="data">
+    <thead><tr><th scope="col">Detections and tracker</th><th scope="col">HOTA</th><th scope="col">MOTA</th><th scope="col">IDF1</th><th scope="col">ID switches</th></tr></thead>
+    <tr><th scope="row">Background subtraction</th><td class="bar"><span style="--v:0.37"></span>0.37</td><td>0.20</td><td>0.44</td><td>42</td></tr>
+    <tr><th scope="row">Supplied by MOT15, first tracker</th><td class="bar"><span style="--v:0.48"></span>0.48</td><td>0.65</td><td>0.65</td><td>111</td></tr>
+    <tr><th scope="row">Supplied by MOT15, final tracker</th><td class="bar"><span style="--v:0.6"></span>0.60</td><td>0.80</td><td>0.87</td><td>13</td></tr>
+    <tr class="best"><th scope="row">Faster R-CNN, final tracker</th><td class="bar"><span style="--v:0.61"></span>0.61</td><td>0.80</td><td>0.82</td><td>14</td></tr>
+  </table></div>
+  <p class="note">HOTA combines finding people with keeping their IDs. MOTA counts mistakes. IDF1 measures how long people keep the same ID. For all three, 1.0 is perfect. This is one well-known video, so it does not show how the tracker does everywhere.</p>
+</section>
+
+<section class="wide">
+  <div class="text">
+    <h2>Why background subtraction failed</h2>
+    <p>I checked every labelled person against the boxes that background subtraction produced. Only 52% had a good box. Most of the others were stuck in one blob together with somebody else.</p>
+    <p>That told me where to work: better detections, before a cleverer tracker.</p>
+  </div>
+  <table class="data">
+    <caption>What happened to each person, share of all labels</caption>
+    <tr class="best"><th scope="row">Found with a good box</th><td class="bar"><span style="--v:0.52"></span>52%</td></tr>
+    <tr><th scope="row">In one blob with others</th><td class="bar"><span style="--v:0.31"></span>31%</td></tr>
+    <tr><th scope="row">Only a piece, or wrong size</th><td class="bar"><span style="--v:0.12"></span>12%</td></tr>
+    <tr><th scope="row">Not seen at all</th><td class="bar"><span style="--v:0.05"></span>5%</td></tr>
+  </table>
+</section>
+
+<section class="wide">
+  <div class="text">
+    <h2>Which parts really help?</h2>
+    <p>I switched off one part at a time and measured again on the benchmark video.</p>
+    <p>Predicting motion matters most by far. Hungarian matching, which most trackers use, made no difference with this few people. I kept it, but I would not claim that it helps here.</p>
+  </div>
+  <table class="data">
+    <caption>HOTA with Faster R-CNN</caption>
+    <tr class="best"><th scope="row">Everything on</th><td class="bar"><span style="--v:0.61"></span>0.61</td></tr>
+    <tr><th scope="row">Without motion prediction</th><td class="bar"><span style="--v:0.4"></span>0.40</td></tr>
+    <tr><th scope="row">Without clothing colours</th><td class="bar"><span style="--v:0.61"></span>0.61</td></tr>
+    <tr><th scope="row">Simple instead of Hungarian matching</th><td class="bar"><span style="--v:0.61"></span>0.61</td></tr>
+    <tr><th scope="row">First version, no extras</th><td class="bar"><span style="--v:0.51"></span>0.51</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>A live camera changes everything</h2>
+  <div class="text">
+    <p>A normal test waits until the detector is done. A camera does not. While the detector is busy, images are lost, and when it answers, people have already moved on.</p>
+    <p>I simulated this for a camera with 10 images per second, using the speeds I measured on my MacBook Air. The more accurate model fell behind so far that it became the worse choice. Then I let the Kalman filter use the real time between images and move every box to where the person should be by now.</p>
+  </div>
+  <div class="scroll" style="margin-top:1.5rem"><table class="data">
+    <thead><tr><th scope="col">Detector</th><th scope="col">Images per second</th><th scope="col">HOTA, normal test</th><th scope="col">Live</th><th scope="col">Live, with time correction</th></tr></thead>
+    <tr><th scope="row">Faster R-CNN, ResNet-50</th><td>2.3</td><td>0.61</td><td>0.10</td><td class="bar"><span style="--v:0.3"></span>0.30</td></tr>
+    <tr class="best"><th scope="row">Faster R-CNN, MobileNetV3</th><td>6.9</td><td>0.58</td><td>0.31</td><td class="bar"><span style="--v:0.47"></span>0.47</td></tr>
+  </table></div>
+  <p class="note">This was simulated with a recorded video, not tested on a robot.</p>
+</section>
+
+<section>
+  <h2>What is still difficult</h2>
+  <div class="text"><ul>
+    <li>Clothing is described only by colour, so two people in dark coats can be confused.</li>
+    <li>A person who leaves and comes back gets a new ID.</li>
+    <li>On a laptop, even the fast detector is slower than the camera.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>The code</h2>
+  <div class="text">
+    <p>Python with PyTorch, OpenCV, NumPy and SciPy. The repository has 43 automatic tests, a Docker image, and a ROS 2 node that takes camera images and publishes the tracked people.</p>
+    <p>Good places to start reading:</p>
+    <ul>
+      <li><a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking/blob/main/src/kalman.py">kalman.py</a>, the motion prediction</li>
+      <li><a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking/blob/main/src/multi_track.py">multi_track.py</a>, the tracker itself</li>
+      <li><a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking/blob/main/src/mot_metrics.py">mot_metrics.py</a>, the scores</li>
+      <li><a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking/blob/main/src/live.py">live.py</a>, the live camera simulation</li>
+    </ul>
+  </div>
+  <p class="note">Video: PETS 2009, sequence S2.L1, from MOTChallenge MOT15.</p>
+</section>
+
+</main>
+
+<nav class="next" aria-label="More projects">
+  <a href="motion-prediction.html">Next: motion prediction</a>
+  <a href="../index.html#projects">All projects</a>
+</nav>
+
+<footer>
+  <h2>Contact</h2>
+  <p>I'm open to working student roles, internships and Master's thesis topics in computer vision and robotics.</p>
+  <p class="links">
+    <a href="mailto:reddyisaitapasvyks@gmail.com">reddyisaitapasvyks@gmail.com</a>
+    <a href="https://github.com/TapasvyKSRS">GitHub</a>
+    <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+  </p>
+</footer>
+<script src="versions.js"></script>
+<script src="../scene.js"></script>
+<script src="tracking.js"></script>
+</body>
+</html>

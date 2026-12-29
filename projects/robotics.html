@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotics, Reddyi Sai Tapasvy K S</title>
+<meta name="description" content="A self-driving model car in C++ and ROS, and experiments with a Meca500 robot arm.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232c5e45'/><rect x='9' y='5' width='14' height='22' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="../index.html">Reddyi Sai Tapasvy K S</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About me</a>
+    <a href="../resume.pdf">Resume (PDF)</a>
+  </nav>
+  <div class="title">
+    <h1>Working with real robots</h1>
+    <p>A self-driving model car in C++ and ROS, and a robot arm that runs experiments.</p>
+    <p class="facts">University of Freiburg and Fraunhofer ISE, 2024 to 2026</p>
+  </div>
+</header>
+
+<main class="page">
+<section class="wide">
+  <div class="text">
+    <h2>FreiCAR, a self-driving model car</h2>
+    <p>In this lab course at the University of Freiburg, I worked in a <strong>team of three</strong>. We taught a real model car to drive by itself, in C++ and ROS. We went from raw measurements of the track to a car that plans its route and follows the lanes.</p>
+    <p>It ran from October 2024 to February 2025, and we presented our solution after each milestone.</p>
+  </div>
+  <figure>
+      <video src="../media/freicar-driving.mp4" poster="../media/freicar-driving.jpg" controls muted loop playsinline preload="none" width="960" height="540"></video>
+      <figcaption>Our car driving on the track</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2>From measurements to driving</h2>
+  <ol class="steps">
+    <li><strong>Control</strong><span>Pure Pursuit steers towards a point ahead on the path, and a PID controller keeps the speed.</span></li>
+    <li><strong>Map</strong><span>From recorded positions along the lane borders, we built a map with the road, its lanes and the intersections.</span></li>
+    <li><strong>Lane graph</strong><span>Every lane becomes a node. Edges connect the lanes that a car may really drive one after the other.</span></li>
+    <li><strong>Route</strong><span>Uniform Cost Search finds the shortest way from start to goal on this graph.</span></li>
+    <li><strong>Driving</strong><span>On the real track, the car also uses its camera to follow the lane, stop at stop signs and react to obstacles.</span></li>
+  </ol>
+</section>
+
+<section class="wide">
+  <div class="text">
+    <h2>Building the map</h2>
+    <p>The video shows the map appearing step by step: first the road and its lanes, then the middle line of each lane, and at last the connections across the two intersections.</p>
+    <p>Our first version used OpenCV images. For the second one we wrote most steps ourselves on a grid map, with multithreading and fewer points. That made the main stages 30 to 35% faster.</p>
+  </div>
+  <figure>
+      <video src="../media/freicar-map.mp4" poster="../media/freicar-map.jpg" controls muted loop playsinline preload="none" width="960" height="588"></video>
+      <figcaption>Lanes, middle lines and connections, shown in RViz</figcaption>
+    </figure>
+</section>
+
+<section class="wide">
+  <div class="text">
+    <h2>Reacting to obstacles</h2>
+    <p>Here an obstacle stands in the lane. The car stops in front of it, waits, and drives on when the way is free.</p>
+  </div>
+  <figure>
+      <video src="../media/freicar-obstacle.mp4" poster="../media/freicar-obstacle.jpg" controls muted loop playsinline preload="none" width="960" height="656"></video>
+      <figcaption>Our car stopping for an obstacle in the lab</figcaption>
+    </figure>
+</section>
+
+<section class="text">
+  <h2>FreiCAR credits</h2>
+  <p>This was teamwork by Emad Alkhashab, Sarieh Serdar and me, Reddyi Sai Tapasvy Kasaba Sai.</p>
+  <p>The lab course <a href="https://rl.informatik.uni-freiburg.de/teaching/ws24/freicar">FreiCAR: Practical Autonomous Driving</a> is run by the Robot Learning Lab at the University of Freiburg. The car, the track and the base software were provided by the course.</p>
+</section>
+
+<section>
+  <h2>Robot arm at Fraunhofer ISE</h2>
+  <p class="text" style="margin-bottom:1.5rem">As a student assistant from November 2024 to October 2026, I automated experiments with a Meca500, a small and very precise robot arm.</p>
+  <dl class="pairs">
+    <div><dt>Hardware has to be safe and repeatable</dt><dd>I wrote structured control workflows in Python that check conditions before the arm moves.</dd></div>
+    <div><dt>The arm needs to see</dt><dd>Computer vision checks are part of the workflow.</dd></div>
+    <div><dt>Experiments produce complicated data</dt><dd>I built a desktop tool with Tkinter, so that the data is processed the same way every time.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Robotics papers I presented</h2>
+  <dl class="pairs">
+    <div><dt>PolarNet, 2025</dt><dd>A robot arm that follows instructions in natural language, using 3D point clouds and a multimodal transformer. I looked at how language and vision are combined, and at the tests in RLBench.</dd></div>
+    <div><dt>SparseDrive, 2024 to 2025</dt><dd>End-to-end autonomous driving with a sparse description of the scene instead of a dense map. I looked at how it connects perception with planning, and what that saves in runtime.</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<nav class="next" aria-label="More projects">
+  <a href="automl.html">Previous: AutoML</a>
+  <a href="soft-robot.html">Next: soft robot</a>
+</nav>
+
+<footer>
+  <h2>Contact</h2>
+  <p>I'm open to working student roles, internships and Master's thesis topics in computer vision and robotics.</p>
+  <p class="links">
+    <a href="mailto:reddyisaitapasvyks@gmail.com">reddyisaitapasvyks@gmail.com</a>
+    <a href="https://github.com/TapasvyKSRS">GitHub</a>
+    <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

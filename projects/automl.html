@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoML for tabular regression, Reddyi Sai Tapasvy K S</title>
+<meta name="description" content="A system that chooses and tunes a model for a new dataset by itself.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232c5e45'/><rect x='9' y='5' width='14' height='22' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="../index.html">Reddyi Sai Tapasvy K S</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About me</a>
+    <a href="../resume.pdf">Resume (PDF)</a>
+  </nav>
+  <div class="title">
+    <h1>AutoML for tabular regression</h1>
+    <p>A system that gets a table of numbers, chooses a suitable model and tunes it by itself.</p>
+    <p class="facts">Team of three, University of Freiburg, April to August 2026</p>
+    <p class="links">
+      <a href="https://github.com/TapasvyKSRS/AutoML_Project/tree/main/final-project-tabular-regression">Code on GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main class="page">
+<section>
+  <h2>The problem</h2>
+  <div class="text">
+    <p>Which model is best for a new table of data? It depends on the data, and trying everything takes too long. We built a system that finds a good model and its settings by itself, within a time limit.</p>
+    <p><strong>My part</strong> in the team of three was joining all stages into one pipeline, the Pareto analysis, the experiments and making them reproducible.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Split</strong><span>20% of the data is put aside, and only used to check the final choice.</span></li>
+    <li><strong>Prepare</strong><span>Missing values are filled and categories encoded, separately inside each fold, so nothing leaks from the test part.</span></li>
+    <li><strong>Screen</strong><span>Nine model families are tried quickly on 30% of the data. Only the best three go on.</span></li>
+    <li><strong>Tune</strong><span>SMAC, a Bayesian optimiser, searches for good settings of those three.</span></li>
+    <li><strong>Choose</strong><span>Pareto analysis keeps the models for which nothing else is both more accurate and faster.</span></li>
+    <li><strong>Refit</strong><span>The winner is trained again on all the data and makes the predictions.</span></li>
+  </ol>
+</section>
+
+<section class="wide">
+  <div class="text">
+    <h2>Which search is best?</h2>
+    <p>We gave five strategies the same models and the same budget, on five datasets with three random seeds each. SMAC had the best average rank and was the most stable.</p>
+    <p>BOHB, which first tests settings on little data, did not pay off: the tree models are so fast that there was little time to save.</p>
+  </div>
+  <table class="data">
+    <caption>Average rank over five datasets, 1 is best</caption>
+    <tr class="best"><th scope="row">SMAC (Bayesian optimisation)</th><td class="bar"><span style="--v:0.4"></span>2.0</td></tr>
+    <tr><th scope="row">Multi-fidelity random search</th><td class="bar"><span style="--v:0.44"></span>2.2</td></tr>
+    <tr><th scope="row">Random search</th><td class="bar"><span style="--v:0.48"></span>2.4</td></tr>
+    <tr><th scope="row">BOHB</th><td class="bar"><span style="--v:0.76"></span>3.8</td></tr>
+    <tr><th scope="row">Default settings</th><td class="bar"><span style="--v:0.92"></span>4.6</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="text">
+    <p>On the hidden exam dataset we reached <strong>R² = 0.935</strong> with our only submission. Our own estimate had been 0.926, so the system did not fool itself. The run took 47 minutes, 3.3% of the 24 hours we were allowed.</p>
+    <p>On the practice datasets, we clearly beat the reference on two, wine quality and yprop, and stayed slightly below it on the other three.</p>
+  </div>
+  <div class="scroll" style="margin-top:1.5rem"><table class="data">
+    <thead><tr><th scope="col">Practice dataset (R², higher is better)</th><th scope="col">Our pipeline</th><th scope="col">Reference</th></tr></thead>
+    <tr><th scope="row">Bike sharing</th><td>0.923</td><td>0.946</td></tr>
+    <tr><th scope="row">Brazilian houses</th><td>0.985</td><td>0.990</td></tr>
+    <tr class=best><th scope="row">Wine quality</th><td>0.528</td><td>0.441</td></tr>
+    <tr><th scope="row">Superconductivity</th><td>0.908</td><td>0.931</td></tr>
+    <tr class=best><th scope="row">Yprop</th><td>0.116</td><td>0.078</td></tr>
+  </table></div>
+</section>
+
+<section class="wide">
+  <div class="text">
+    <h2>The poster</h2>
+    <p>We made this poster to present the project in August 2026.</p>
+    <p><a href="../media/automl-poster.pdf">Open the poster (PDF)</a></p>
+  </div>
+  <a href="../media/automl-poster.pdf"><img class="poster" src="../media/automl-poster.jpg" alt="Poster: Algorithm Selection meets Bayesian Optimization for Tabular Regression" loading="lazy"></a>
+</section>
+
+</main>
+
+<nav class="next" aria-label="More projects">
+  <a href="motion-prediction.html">Previous: motion prediction</a>
+  <a href="robotics.html">Next: robotics</a>
+</nav>
+
+<footer>
+  <h2>Contact</h2>
+  <p>I'm open to working student roles, internships and Master's thesis topics in computer vision and robotics.</p>
+  <p class="links">
+    <a href="mailto:reddyisaitapasvyks@gmail.com">reddyisaitapasvyks@gmail.com</a>
+    <a href="https://github.com/TapasvyKSRS">GitHub</a>
+    <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

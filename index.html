@@ -20,6 +20,7 @@
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
+    <a href="about.html">About me</a>
     <a href="resume.pdf">Resume (PDF)</a>
   </nav>
 
@@ -49,11 +50,11 @@
   <!-- MAIN PROJECT -->
   <article class="lead">
     <div class="lead-text">
-      <h3>Multi-person tracking in video</h3>
+      <h3><a href="projects/tracking.html">Multi-person tracking in video</a></h3>
       <p class="when">Independent project, July to December 2026</p>
       <p>Finds every person in a video and keeps their ID while they cross, overlap and disappear behind things. It combines a Faster R-CNN detector with a Kalman filter, Hungarian matching and clothing colours.</p>
       <p>The more accurate of two detectors did worse on a simulated live camera, because it was too slow. With the faster one, predicting where people are by now raised the live score from 0.31 to 0.47.</p>
-      <p><a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking">Code and full results on GitHub</a></p>
+      <p><a href="projects/tracking.html">Read the full story and compare the versions</a></p>
     </div>
     <figure>
       <video src="media/tracking.mp4" poster="media/tracking.jpg" controls muted loop playsinline preload="none" width="768" height="576"></video>
@@ -70,7 +71,7 @@
   <!-- TO ADD A PROJECT: copy one <article class="project"> block and change the text. -->
   <article class="project">
     <div>
-      <h3>Motion prediction for autonomous driving</h3>
+      <h3><a href="projects/motion-prediction.html">Motion prediction for autonomous driving</a></h3>
       <p class="when">Master's project, Neurorobotics Lab, University of Freiburg, November 2025 to August 2026</p>
     </div>
     <div>
@@ -81,23 +82,32 @@
 
   <article class="project">
     <div>
-      <h3>AutoML for tabular regression</h3>
-      <p class="when">University of Freiburg, April to August 2026</p>
+      <h3><a href="projects/automl.html">AutoML for tabular regression</a></h3>
+      <p class="when">Team of three, University of Freiburg, April to August 2026</p>
     </div>
     <div>
       <p>Chooses and tunes a model for a new dataset by itself. We compared random search, multi-fidelity search, SMAC and BOHB.</p>
       <p>Reached R² = 0.935 on the hidden test set in 47 minutes, using 3.3% of the allowed 24 hours.</p>
-      <p><a href="https://github.com/TapasvyKSRS/AutoML_Project">Code on GitHub</a></p>
     </div>
   </article>
 
   <article class="project">
     <div>
-      <h3>FreiCar, a self-driving model car</h3>
-      <p class="when">University of Freiburg, October 2024 to February 2025</p>
+      <h3><a href="projects/robotics.html">Self-driving model car and robot arm</a></h3>
+      <p class="when">University of Freiburg and Fraunhofer ISE, 2024 to 2026</p>
     </div>
     <div>
-      <p>Navigation for a real car in C++ and ROS: path tracking with Pure Pursuit, PID control, odometry, camera calibration and stopping at stop signs.</p>
+      <p>In a team of three, we made a real model car map its track, plan a route and drive, in C++ and ROS. At Fraunhofer ISE, I automated experiments with a Meca500 robot arm.</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3><a href="projects/soft-robot.html">A soft robot that crawls and swims</a></h3>
+      <p class="when">Team of five, University of Freiburg, winter 2024/25</p>
+    </div>
+    <div>
+      <p>A robot made of silicone, moved only by air. It crawls like an inchworm on land and swims like a fish in water.</p>
     </div>
   </article>
 
@@ -174,6 +184,7 @@
 </footer>
 
 <script src="tracks.js"></script>
+<script src="scene.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

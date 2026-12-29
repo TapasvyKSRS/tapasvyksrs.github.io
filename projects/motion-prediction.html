@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion prediction, Reddyi Sai Tapasvy K S</title>
+<meta name="description" content="Adding bird's-eye-view maps to a motion prediction model for autonomous driving.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232c5e45'/><rect x='9' y='5' width='14' height='22' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="../index.html">Reddyi Sai Tapasvy K S</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About me</a>
+    <a href="../resume.pdf">Resume (PDF)</a>
+  </nav>
+  <div class="title">
+    <h1>Motion prediction for autonomous driving</h1>
+    <p>Predicting where road users will be in a few seconds, by letting the model see the road from above.</p>
+    <p class="facts">Master's project, Neurorobotics Lab, University of Freiburg, November 2025 to August 2026</p>
+  </div>
+</header>
+
+<main class="page">
+<section>
+  <h2>The problem</h2>
+  <div class="text">
+    <p>A self-driving car has to know where other cars and people will be in a few seconds. The model I started from, SocialEA with Q-EANet, looks at past movement and at how road users influence each other. It knew little about the scene around them.</p>
+    <p>My question was: does it predict better if it can also see the road from above?</p>
+  </div>
+</section>
+
+<section>
+  <h2>What I built</h2>
+  <ol class="steps">
+    <li><strong>Data</strong><span>Trajectories and scenes from nuScenes, a public dataset for autonomous driving.</span></li>
+    <li><strong>Baseline</strong><span>The SocialEA / Q-EANet model, trained without changes, to have a fair comparison.</span></li>
+    <li><strong>Matching the maps</strong><span>Each trajectory is linked to its bird's-eye-view map with the nuScenes sample token, and the map is converted into tensors that fit the model.</span></li>
+    <li><strong>Fusion</strong><span>Lane features look up what is relevant in the map with cross-attention.</span></li>
+    <li><strong>Prediction</strong><span>The model returns several possible trajectories for each road user.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Problems on the way</h2>
+  <dl class="pairs">
+    <div><dt>The baseline saw little of the scene</dt><dd>I added bird's-eye-view features and combined them with the lane features by attention.</dd></div>
+    <div><dt>The two datasets were prepared differently</dt><dd>I matched them with the nuScenes sample tokens, so that every trajectory gets the right map.</dd></div>
+    <div><dt>The map features made the model slower</dt><dd>I worked on reducing the number of map tokens, and measured the extra runtime.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <p class="text" style="margin-bottom:1.5rem">I trained both models for 120 epochs. The version with maps was better on all four measures. The gains are small but point in the same direction.</p>
+  <div class="scroll"><table class="data">
+    <thead><tr><th scope="col">Measure, lower is better</th><th scope="col">Baseline</th><th scope="col">With maps</th><th scope="col">Change</th></tr></thead>
+    <tr><th scope="row">minADE@5</th><td>1.046 m</td><td>1.004 m</td><td>4.0% less</td></tr>
+    <tr><th scope="row">minADE@10</th><td>0.914 m</td><td>0.900 m</td><td>1.5% less</td></tr>
+    <tr><th scope="row">Miss@5</th><td>0.419</td><td>0.404</td><td>3.7% less</td></tr>
+    <tr><th scope="row">Miss@10</th><td>0.388</td><td>0.375</td><td>3.4% less</td></tr>
+  </table></div>
+  <p class="note">minADE@5 is the average distance between the real path and the best of five predictions. Miss@5 is the share of cases in which none of the five was close enough.</p>
+</section>
+
+</main>
+
+<nav class="next" aria-label="More projects">
+  <a href="tracking.html">Previous: multi-person tracking</a>
+  <a href="automl.html">Next: AutoML</a>
+</nav>
+
+<footer>
+  <h2>Contact</h2>
+  <p>I'm open to working student roles, internships and Master's thesis topics in computer vision and robotics.</p>
+  <p class="links">
+    <a href="mailto:reddyisaitapasvyks@gmail.com">reddyisaitapasvyks@gmail.com</a>
+    <a href="https://github.com/TapasvyKSRS">GitHub</a>
+    <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

@@ -4,14 +4,18 @@ My portfolio page. Plain HTML, CSS and JavaScript, so there is nothing to instal
 
 | To change | Edit |
 |---|---|
-| Text, projects, experience, skills | `index.html` |
+| Home page | `index.html` |
+| About me | `about.html` |
+| Project pages | `projects/`, one file per project |
 | Resume | replace `resume.pdf` (use the version without phone number) |
 | Pictures and videos | `media/` |
 | Colours and layout | `style.css` |
-| Animation at the top | `script.js`, data in `tracks.js` |
+| Animation at the top | `script.js`, `scene.js`, data in `tracks.js` |
+| Tracker comparison | `projects/tracking.js`, data in `projects/versions.js` |
 
 **Add a project:** in `index.html`, copy one `<article class="project">` block and
-change the text.
+change the text. For a project with its own page, copy a file in `projects/` as
+well and link to it.
 
 **Preview:** open `index.html` in a browser.
 

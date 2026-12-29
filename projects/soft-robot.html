@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft robot, Reddyi Sai Tapasvy K S</title>
+<meta name="description" content="A soft robot made of silicone that crawls on land and swims in water.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232c5e45'/><rect x='9' y='5' width='14' height='22' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="../index.html">Reddyi Sai Tapasvy K S</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../about.html">About me</a>
+    <a href="../resume.pdf">Resume (PDF)</a>
+  </nav>
+  <div class="title">
+    <h1>A soft robot that crawls and swims</h1>
+    <p>A robot made of silicone, moved only by air. It crawls like an inchworm on land and swims like a fish in water.</p>
+    <p class="facts">Team of five, University of Freiburg, winter 2024/25</p>
+  </div>
+</header>
+
+<main class="page">
+<section class="wide">
+  <div class="text">
+    <h2>One robot for land and water</h2>
+    <p>We wanted one robot that can do both: crawl like an inchworm on land and swim like a fish in water. Such a robot could help with exploration, search and rescue, or watching the environment.</p>
+    <p>The body has no motors. Air is pumped into chambers inside the silicone, and the way each chamber is built decides how it bends.</p>
+    <p><strong>We were a team of five</strong>, and I worked on all parts of the project. In the final talk, I presented the design process and the research it was based on.</p>
+  </div>
+  <figure>
+      <video src="../media/soft-robot-swimming.mp4" poster="../media/soft-robot-swimming.jpg" controls muted loop playsinline preload="none" width="864" height="706"></video>
+      <figcaption>The robot swims by bending its tail fin to both sides.</figcaption>
+    </figure>
+</section>
+
+<section>
+  <h2>How it moves</h2>
+  <dl class="pairs">
+    <div><dt>Crawling</dt><dd>Two bending actuators sit next to each other on a base. They inflate together, bend, and stretch out again. Silicone pads give friction, so the robot moves forward instead of sliding back.</dd></div>
+    <div><dt>Swimming</dt><dd>The tail is a bellow with a layer that cannot stretch. One side expands, the other cannot, so the tail bends. Alternating the sides makes it beat like a fin.</dd></div>
+    <div><dt>Control</dt><dd>An Arduino switches the air valves: the two body actuators in parallel, the two sides of the tail in turn. It runs once per second at 0.5 to 0.7 bar.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>From mould to robot</h2>
+  <p class="text" style="margin-bottom:1.5rem">We designed the moulds in Fusion 360, printed them in 3D, and cast the parts in silicone.</p>
+  <div class="photos">
+    <figure>
+      <img src="../media/soft-robot-moulds.jpg" alt="Blue 3D-printed moulds with wavy cores" width="1000" height="750" loading="lazy">
+      <figcaption>The printed moulds and cores for the tail fin</figcaption>
+    </figure>
+    <figure>
+      <img src="../media/soft-robot-casting.jpg" alt="Gloved hands filling a purple mould with a syringe" width="1000" height="749" loading="lazy">
+      <figcaption>Filling a mould</figcaption>
+    </figure>
+    <figure>
+      <img src="../media/soft-robot-final.jpg" alt="White silicone robot with a black tail fin and air tubes" width="520" height="390" loading="lazy">
+      <figcaption>The finished robot with its air tubes</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>What went wrong, and what we changed</h2>
+  <dl class="pairs">
+    <div><dt>The first body was too weak</dt><dd>Our first silicone, Ecoflex, was very elastic but could not carry the structure. We changed the body to the stiffer Dragon Skin.</dd></div>
+    <div><dt>The chambers blew up like balloons</dt><dd>We made the feet thicker and moved them closer together, so the air bends the body instead of inflating it.</dd></div>
+    <div><dt>The tail was too soft</dt><dd>We kept Ecoflex for the tail, and made its membrane wider. That raises the moment of inertia and brings back the stiffness.</dd></div>
+  </dl>
+</section>
+
+<section class="text">
+  <h2>Credits</h2>
+  <p>This was teamwork by Aisan Fathi, Asser Waked, Sumeet Kuthari, Tan Karabudak and me, Reddyi Sai Tapasvy K S.</p>
+  <p>We built the robot in the Soft Robotics course of the <a href="https://uni-freiburg.de/tf-imtek-sm/">SoftLab, Laboratory for Soft Machines</a>, at the University of Freiburg.</p>
+</section>
+
+</main>
+
+<nav class="next" aria-label="More projects">
+  <a href="robotics.html">Previous: FreiCAR and robot arm</a>
+  <a href="../index.html#projects">All projects</a>
+</nav>
+
+<footer>
+  <h2>Contact</h2>
+  <p>I'm open to working student roles, internships and Master's thesis topics in computer vision and robotics.</p>
+  <p class="links">
+    <a href="mailto:reddyisaitapasvyks@gmail.com">reddyisaitapasvyks@gmail.com</a>
+    <a href="https://github.com/TapasvyKSRS">GitHub</a>
+    <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+  </p>
+</footer>
+</body>
+</html>

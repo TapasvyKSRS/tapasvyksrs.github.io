@@ -130,3 +130,71 @@ footer p { max-width: 38rem; }
   nav { gap: 0 1.25rem; padding: .75rem var(--edge); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- project and about pages ---------- */
+.top { background: var(--lawn); color: #fff; padding-bottom: 3rem; }
+.top nav a:first-child { margin-right: auto; }
+.top .title { padding: 3.5rem var(--edge) 0; max-width: 90rem; }
+.top h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); margin-bottom: 1rem; max-width: 20ch; }
+.top .title p { max-width: 40rem; }
+.top .facts { margin-top: .75rem; color: #cfe0d6; }
+
+.page { padding-bottom: 1rem; }
+.page section { padding-top: 4rem; }
+.page h2 { font-size: 1.85rem; margin-bottom: 1rem; }
+.page h3 { margin: 2rem 0 .4rem; }
+.text { max-width: 42rem; }
+.text p + p, .text p + ul, .text ul + p { margin-top: 1rem; }
+.text ul, .text ol { margin: 0; padding-left: 1.3rem; }
+.text li + li { margin-top: .4rem; }
+.wide { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 4rem; align-items: start; }
+.wide h2 { margin-bottom: 1rem; }
+
+/* steps that really happen one after the other */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; max-width: 60rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.5rem minmax(9rem, 15rem) minmax(0, 1fr); gap: 0 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); font-weight: 800; color: var(--lawn); }
+.steps strong { font-weight: 750; }
+
+/* tables with results */
+.data { max-width: 60rem; }
+.data th, .data td { padding: .55rem 1.25rem .45rem 0; border-top: 1px solid var(--line); width: auto; font-weight: 400; vertical-align: baseline; }
+.data thead th { border: 0; color: var(--quiet); font-size: 1rem; }
+.data td { font-variant-numeric: tabular-nums; }
+.data .best th, .data .best td { font-weight: 800; }
+.data .bar { min-width: 11rem; }
+.data tr:last-child .bar span { background: var(--line); }
+.data tr.best .bar span { background: var(--lawn); }
+.scroll { overflow-x: auto; }
+.note { color: var(--quiet); font-size: 1rem; margin-top: .75rem; max-width: 42rem; }
+
+.wide figure { margin: 0; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* problem and answer */
+.pairs { margin: 0; max-width: 70rem; }
+.pairs > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .3rem 4rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.pairs dt { font-weight: 750; }
+
+/* comparing tracker versions */
+.compare { background: var(--asphalt); }
+.compare canvas { display: block; width: 100%; aspect-ratio: 768 / 500; }
+.compare .choice { border: 0; margin: 0; padding: .9rem 1.25rem; display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; background: #fff; border-top: 3px solid var(--lawn); }
+.choice legend { float: left; padding: 0; font-weight: 750; margin-right: .5rem; }
+.choice label { display: flex; gap: .5rem; align-items: baseline; cursor: pointer; }
+.choice input { accent-color: var(--lawn); width: 1.1rem; height: 1.1rem; align-self: center; margin: -.15rem 0 0; }
+.compare .player { padding: .75rem 1.25rem; }
+.compare .player output { min-width: 0; }
+#verdict { min-height: 3.2em; }
+
+.poster { display: block; width: 100%; max-width: 30rem; height: auto; border: 1px solid var(--line); }
+.next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin: 5rem var(--edge) 0; padding: 1.5rem 0 4rem; border-top: 3px solid var(--lawn); max-width: calc(90rem - 2 * var(--edge)); font-weight: 650; }
+.next a { color: var(--lawn); }
+.page + footer, .next + footer { margin-top: 0; }
+
+@media (max-width: 60rem) {
+  .wide, .pairs > div { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .steps li > :last-child { grid-column: 2; }
+}
