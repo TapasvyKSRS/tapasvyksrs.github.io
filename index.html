@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddyi Sai Tapasvy K S, computer vision and robotics</title>
+<meta name="description" content="Computer vision for robots. M.Sc. student in Freiburg and working student at the German Aerospace Center (DLR). Projects, experience and resume.">
+<meta property="og:title" content="Reddyi Sai Tapasvy K S, computer vision and robotics">
+<meta property="og:description" content="Computer vision for robots. Projects, experience and resume.">
+<meta property="og:image" content="https://tapasvyksrs.github.io/media/tracking.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232c5e45'/><rect x='9' y='5' width='14' height='22' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="scene">
+  <canvas id="scene" role="img" aria-label="Lines and boxes showing people walking across a square, as found by my tracker"></canvas>
+
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="resume.pdf">Resume (PDF)</a>
+  </nav>
+
+  <div class="intro">
+    <h1>Reddyi Sai Tapasvy K S</h1>
+    <p>I build computer vision for robots: finding people, following them, and predicting where they go next. I study for an M.Sc. in Informatik in Freiburg and work at the German Aerospace Center (DLR).</p>
+    <p class="links">
+      <a href="mailto:reddyisaitapasvyks@gmail.com">Email me</a>
+      <a href="https://github.com/TapasvyKSRS">GitHub</a>
+      <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+    </p>
+  </div>
+
+  <div class="player">
+    <button id="play" type="button">Pause</button>
+    <input id="time" type="range" min="0" max="794" value="0" aria-label="Position in the video">
+    <output id="info" for="time"></output>
+    <p>Every line is a path my tracker found in a real 80-second video.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <!-- MAIN PROJECT -->
+  <article class="lead">
+    <div class="lead-text">
+      <h3>Multi-person tracking in video</h3>
+      <p class="when">Independent project, July to December 2026</p>
+      <p>Finds every person in a video and keeps their ID while they cross, overlap and disappear behind things. It combines a Faster R-CNN detector with a Kalman filter, Hungarian matching and clothing colours.</p>
+      <p>The more accurate of two detectors did worse on a simulated live camera, because it was too slow. With the faster one, predicting where people are by now raised the live score from 0.31 to 0.47.</p>
+      <p><a href="https://github.com/TapasvyKSRS/cv-segmentation-tracking">Code and full results on GitHub</a></p>
+    </div>
+    <figure>
+      <video src="media/tracking.mp4" poster="media/tracking.jpg" controls muted loop playsinline preload="none" width="768" height="576"></video>
+      <figcaption>Tracker output. Video: PETS 2009, sequence S2.L1, from the MOT15 benchmark.</figcaption>
+    </figure>
+    <table>
+      <caption>Tracking quality on this benchmark video (HOTA, 1.0 is perfect)</caption>
+      <tr><th scope="row">Background subtraction</th><td><span style="--v:.37"></span>0.37</td></tr>
+      <tr><th scope="row">Supplied detections, first tracker</th><td><span style="--v:.48"></span>0.48</td></tr>
+      <tr><th scope="row">Faster R-CNN, final tracker</th><td><span style="--v:.61"></span>0.61</td></tr>
+    </table>
+  </article>
+
+  <!-- TO ADD A PROJECT: copy one <article class="project"> block and change the text. -->
+  <article class="project">
+    <div>
+      <h3>Motion prediction for autonomous driving</h3>
+      <p class="when">Master's project, Neurorobotics Lab, University of Freiburg, November 2025 to August 2026</p>
+    </div>
+    <div>
+      <p>Predicts where road users will drive or walk. I added bird's-eye-view maps to the Q-EANet/SocialEA model on nuScenes, using cross-attention between lanes and map features.</p>
+      <p>Average displacement error (minADE@5) fell from 1.046 m to 1.004 m, and the miss rate (Miss@5) from 0.419 to 0.404.</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>AutoML for tabular regression</h3>
+      <p class="when">University of Freiburg, April to August 2026</p>
+    </div>
+    <div>
+      <p>Chooses and tunes a model for a new dataset by itself. We compared random search, multi-fidelity search, SMAC and BOHB.</p>
+      <p>Reached R² = 0.935 on the hidden test set in 47 minutes, using 3.3% of the allowed 24 hours.</p>
+      <p><a href="https://github.com/TapasvyKSRS/AutoML_Project">Code on GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>FreiCar, a self-driving model car</h3>
+      <p class="when">University of Freiburg, October 2024 to February 2025</p>
+    </div>
+    <div>
+      <p>Navigation for a real car in C++ and ROS: path tracking with Pure Pursuit, PID control, odometry, camera calibration and stopping at stop signs.</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Face recognition for newborns</h3>
+      <p class="when">Bengaluru, March to September 2022</p>
+    </div>
+    <div>
+      <p>A neural network that recognises newborn babies despite changing light, poses and facial features. Part of a government-funded project and published in IRJMET.</p>
+    </div>
+  </article>
+</section>
+
+<section id="experience">
+  <h2>Experience and education</h2>
+  <dl class="history">
+    <div>
+      <dt>Working student, computer vision and robotics infrastructure</dt>
+      <dd class="when">German Aerospace Center (DLR), Institute of Robotics and Mechatronics, since November 2026</dd>
+      <!-- TODO: replace this line with your own work at DLR. -->
+      <dd>I contribute to an internal, modular perception framework used for robot systems.</dd>
+    </div>
+    <div>
+      <dt>Student assistant</dt>
+      <dd class="when">Fraunhofer ISE, Freiburg, November 2024 to October 2026</dd>
+      <dd>I automated experiments with a Meca500 robot arm using Python, cameras and safety checks, and built a desktop tool for processing the data.</dd>
+    </div>
+    <div>
+      <dt>M.Sc. in Informatik</dt>
+      <dd class="when">University of Freiburg, since October 2023</dd>
+      <dd>Focus on computer vision, deep learning and robot learning.</dd>
+    </div>
+    <div>
+      <dt>B.Tech in Information Science</dt>
+      <dd class="when">Dayananda Sagar College of Engineering, Bengaluru, 2018 to 2022</dd>
+      <dd>Graduated with 8.67 out of 10.</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div>
+      <h3>Strong</h3>
+      <p>Python, OpenCV, PyTorch, NumPy, Linux, Git</p>
+    </div>
+    <div>
+      <h3>Good</h3>
+      <p>C++, ROS, Scikit-learn, SMAC, Pandas, SQL, Tkinter</p>
+    </div>
+    <div>
+      <h3>Basic</h3>
+      <p>Docker, TensorFlow and Keras, Java, C</p>
+    </div>
+    <div>
+      <h3>Languages</h3>
+      <p>English (fluent), Hindi (native), German (A2 to B1)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>Contact</h2>
+  <p>I'm open to working student roles, internships and Master's thesis topics in computer vision and robotics.</p>
+  <p class="links">
+    <a href="mailto:reddyisaitapasvyks@gmail.com">reddyisaitapasvyks@gmail.com</a>
+    <a href="https://www.linkedin.com/in/reddyi-sai-tapasvy-k-s">LinkedIn</a>
+    <a href="resume.pdf">Resume (PDF)</a>
+  </p>
+</footer>
+
+<script src="tracks.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
